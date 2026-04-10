@@ -1,0 +1,52 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Will the chargepoint be at your own home? – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch/previous-grant"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/own-home" method="post">
+
+        {{ govukRadios({
+          name: "own-home",
+          fieldset: {
+            legend: {
+              text: "Will the chargepoint be at your own home?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "Your home should be a residential property, like a flat or a house."
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: data['own-home'] === 'yes'
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: data['own-home'] === 'no'
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

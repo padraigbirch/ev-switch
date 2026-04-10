@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Enter the registration number of the vehicle – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch/know-reg-number"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/confirm-vehicle-details" method="post">
+
+        {{ govukInput({
+          label: {
+            text: "Enter the registration number of the vehicle",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            text: "For example, AB12 CDE"
+          },
+          id: "registration-number",
+          name: "registration-number",
+          classes: "govuk-input--width-10",
+          value: data['registration-number']
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

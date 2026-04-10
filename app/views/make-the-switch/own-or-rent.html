@@ -1,0 +1,49 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Do you own or rent your home? – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch/own-home"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/own-or-rent" method="post">
+
+        {{ govukRadios({
+          name: "own-or-rent",
+          fieldset: {
+            legend: {
+              text: "Do you own or rent your home?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "own",
+              text: "I own my home",
+              checked: data['own-or-rent'] === 'own'
+            },
+            {
+              value: "rent",
+              text: "I rent my home",
+              checked: data['own-or-rent'] === 'rent'
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Have you had a grant for a home chargepoint before? – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/previous-grant" method="post">
+
+        {{ govukRadios({
+          name: "previous-grant",
+          fieldset: {
+            legend: {
+              text: "Have you had a grant for a home chargepoint before?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            html: "This could be a grant from:<br>
+                  <ul class=\"govuk-list govuk-list--bullet govuk-!-margin-top-1 govuk-!-margin-bottom-0\">
+                    <li>the Electric Vehicle Homecharge Scheme</li>
+                    <li>the Domestic Recharge Scheme</li>
+                  </ul>"
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: data['previous-grant'] === 'yes'
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: data['previous-grant'] === 'no'
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

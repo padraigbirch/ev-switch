@@ -13,6 +13,25 @@
       {{ serviceName }}
     </h1>
 
+    <h2 class="govuk-heading-m">Prototype versions</h2>
+
+    {{ govukTable({
+      head: [
+        { text: "Version" },
+        { text: "Description" },
+        { text: "Date created" },
+        { text: "Last modified" }
+      ],
+      rows: [
+        [
+          { html: "<a class=\"govuk-link\" href=\"/make-the-switch\">Version 1</a>" },
+          { text: "Make the switch to an electric vehicle – initial prototype" },
+          { text: "10 April 2026" },
+          { text: "10 April 2026" }
+        ]
+      ]
+    }) }}
+
     {% include "govuk-prototype-kit/includes/homepage-bottom.njk" %}
   </div>
 </div>

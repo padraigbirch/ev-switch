@@ -1,0 +1,95 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Check your answers – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch/confirm-vehicle-details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/confirmation" method="post">
+
+        <h1 class="govuk-heading-l">Check your answers</h1>
+
+        <h2 class="govuk-heading-m">About your home</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Building number or name" },
+              value: { text: data['building-number'] or "Not provided" },
+              actions: {
+                items: [
+                  { href: "/make-the-switch/address", text: "Change", visuallyHiddenText: "building number or name" }
+                ]
+              }
+            },
+            {
+              key: { text: "Postcode" },
+              value: { text: data['postcode'] or "Not provided" },
+              actions: {
+                items: [
+                  { href: "/make-the-switch/address", text: "Change", visuallyHiddenText: "postcode" }
+                ]
+              }
+            },
+            {
+              key: { text: "Address" },
+              value: { text: data['address'] or "Not provided" },
+              actions: {
+                items: [
+                  { href: "/make-the-switch/select-address", text: "Change", visuallyHiddenText: "address" }
+                ]
+              }
+            },
+            {
+              key: { text: "Home ownership" },
+              value: { text: "I own my home" if data['own-or-rent'] === 'own' else "I rent my home" },
+              actions: {
+                items: [
+                  { href: "/make-the-switch/own-or-rent", text: "Change", visuallyHiddenText: "home ownership" }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-m">About the vehicle</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Registration number" if data['know-reg-number'] === 'yes' else "Manufacturer" },
+              value: { text: data['registration-number'] if data['know-reg-number'] === 'yes' else data['manufacturer'] },
+              actions: {
+                items: [
+                  {
+                    href: "/make-the-switch/enter-reg-number" if data['know-reg-number'] === 'yes' else "/make-the-switch/enter-manufacturer",
+                    text: "Change",
+                    visuallyHiddenText: "vehicle details"
+                  }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-m">Declaration</h2>
+
+        <p class="govuk-body">By submitting this application you confirm that, to the best of your knowledge, the details you have provided are correct.</p>
+
+        {{ govukButton({
+          text: "Submit application"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

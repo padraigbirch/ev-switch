@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Enter the name of the vehicle's manufacturer – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/make-the-switch/know-reg-number"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/confirm-vehicle-details" method="post">
+
+        {{ govukInput({
+          label: {
+            text: "Enter the name of the vehicle's manufacturer",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            text: "For example, Nissan, Tesla or BMW"
+          },
+          id: "manufacturer",
+          name: "manufacturer",
+          classes: "govuk-input--width-20",
+          value: data['manufacturer']
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

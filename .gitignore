@@ -10,3 +10,6 @@ usage-data-config.json
 # General ignores
 .DS_Store
 .idea
+
+# VS Code – may contain secrets (e.g. MCP tokens)
+.vscode/

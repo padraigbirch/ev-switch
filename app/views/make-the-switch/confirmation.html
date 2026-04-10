@@ -1,0 +1,26 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Application submitted – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {{ govukPanel({
+        titleText: "You are eligible for a grant",
+        html: "Your reference number<br><strong>035256</strong>"
+      }) }}
+
+      <h2 class="govuk-heading-m">What happens next</h2>
+
+      <p class="govuk-body">Contact your installer and provide this reference number. They will apply for the grant on your behalf and give you a discounted installation cost.</p>
+
+      <p class="govuk-body">You do not need to do anything else.</p>
+
+      <p class="govuk-body">
+        <a class="govuk-link" href="/make-the-switch">Return to make the switch to an electric vehicle</a>
+      </p>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Confirm the vehicle's details – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/check-answers" method="post">
+
+        <h1 class="govuk-heading-l">Confirm the vehicle's details</h1>
+
+        {% if data['know-reg-number'] === 'yes' %}
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Registration number" },
+                value: { text: data['registration-number'] or "Not provided" },
+                actions: {
+                  items: [
+                    {
+                      href: "/make-the-switch/enter-reg-number",
+                      text: "Change",
+                      visuallyHiddenText: "registration number"
+                    }
+                  ]
+                }
+              },
+              {
+                key: { text: "Vehicle make" },
+                value: { text: "Nissan" }
+              },
+              {
+                key: { text: "Vehicle model" },
+                value: { text: "Leaf (2023)" }
+              },
+              {
+                key: { text: "Eligible for grant" },
+                value: { text: "Yes" }
+              }
+            ]
+          }) }}
+        {% else %}
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Manufacturer" },
+                value: { text: data['manufacturer'] or "Not provided" },
+                actions: {
+                  items: [
+                    {
+                      href: "/make-the-switch/enter-manufacturer",
+                      text: "Change",
+                      visuallyHiddenText: "manufacturer"
+                    }
+                  ]
+                }
+              }
+            ]
+          }) }}
+        {% endif %}
+
+        {{ govukButton({
+          text: "Confirm and continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

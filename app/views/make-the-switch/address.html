@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Where will the chargepoint be installed? – Make the switch to an electric vehicle – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/make-the-switch/select-address" method="post">
+
+        <h1 class="govuk-heading-l">Where will the chargepoint be installed?</h1>
+
+        {{ govukInput({
+          label: {
+            text: "Building number or name"
+          },
+          id: "building-number",
+          name: "building-number",
+          classes: "govuk-input--width-10",
+          value: data['building-number'],
+          autocomplete: "address-line1"
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Postcode"
+          },
+          hint: {
+            text: "For example, SW1A 1AA"
+          },
+          id: "postcode",
+          name: "postcode",
+          classes: "govuk-input--width-10",
+          value: data['postcode'],
+          autocomplete: "postal-code"
+        }) }}
+
+        {{ govukButton({
+          text: "Find address"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

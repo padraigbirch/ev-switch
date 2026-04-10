@@ -1,0 +1,170 @@
+---
+name: govuk-design-system
+description: GOV.UK Design System - Styles, components, and patterns for government services
+---
+
+# Govuk-Design-System Skill
+
+Gov.uk design system - styles, components, and patterns for government services, generated from official documentation.
+
+## When to Use This Skill
+
+This skill should be triggered when:
+- Working with govuk-design-system
+- Asking about govuk-design-system features or APIs
+- Implementing govuk-design-system solutions
+- Debugging govuk-design-system code
+- Learning govuk-design-system best practices
+
+## Quick Reference
+
+### Common Patterns
+
+**Pattern 1:** A notification banner lets you tell the user about something that’s not directly relevant to the thing they’re trying to do on that page of the ser...
+
+```
+h1
+```
+
+**Pattern 2:** The step by step navigation pattern presents an end to end journey in logical steps, with links to content that helps users complete each step
+
+```
+govuk-frontend
+```
+
+**Pattern 3:** Open this example in a new tab: text input HTML Nunjucks HTML <div class="govuk-form-group"> <h1 class="govuk-label-wrapper"> <label class="govuk-l...
+
+```
+<div class="govuk-form-group">
+  <h1 class="govuk-label-wrapper">
+    <label class="govuk-label govuk-label--l" for="event-name">
+      What is the name of the event?
+    </label>
+  </h1>
+  <input class="govuk-input" id="event-name" name="eventName" type="text">
+</div>
+```
+
+**Pattern 4:** Use this template to keep your pages consistent with the rest of GOV
+
+```
+.govuk-frontend-supported
+```
+
+**Pattern 5:** To change the components that are included in the page template by default, set their equivalent blocks
+
+```
+{% block header %}
+  {{ govukHeader ({
+    homepageUrl: "/custom-url"
+  }) }}
+{% endblock %}
+```
+
+**Pattern 6:** Open this example in a new tab: inset text HTML Nunjucks HTML <div class="govuk-inset-text"> It can take up to 8 weeks to register a lasting power ...
+
+```
+<div class="govuk-inset-text">
+  It can take up to 8 weeks to register a lasting power of attorney if there are no mistakes in the application.
+</div>
+```
+
+**Pattern 7:** Whenever you design a form, you should start by splitting it across multiple pages with each page containing just one thing, for example: one piece...
+
+```
+<label>
+```
+
+**Pattern 8:** Avoid using images for unnecessary decoration
+
+```
+alt=""
+```
+
+### Example Code Patterns
+
+**Example 1** (jsx):
+```jsx
+<h1 class="govuk-heading-l">govuk-heading-l</h1>
+<h2 class="govuk-heading-m">govuk-heading-m</h2>
+<h3 class="govuk-heading-s">govuk-heading-s</h3>
+```
+
+**Example 2** (python):
+```python
+.app-component:focus {
+  @include govuk-focused-text;
+}
+```
+
+**Example 3** (scss):
+```scss
+.app-component:focus {
+  @include govuk-focused-text;
+}
+```
+
+**Example 4** (jsx):
+```jsx
+<button type="submit" class="govuk-button" data-module="govuk-button">
+  Save and continue
+</button>
+```
+
+**Example 5** (jsx):
+```jsx
+<button type="submit" class="govuk-button" data-module="govuk-button">
+  Save and continue
+</button>
+```
+
+## Reference Files
+
+This skill includes comprehensive documentation in `references/`:
+
+- **accessibility.md** - Accessibility documentation
+- **components.md** - Components documentation
+- **other.md** - Other documentation
+- **patterns.md** - Patterns documentation
+- **styles.md** - Styles documentation
+
+Use `view` to read specific reference files when detailed information is needed.
+
+## Working with This Skill
+
+### For Beginners
+Start with the getting_started or tutorials reference files for foundational concepts.
+
+### For Specific Features
+Use the appropriate category reference file (api, guides, etc.) for detailed information.
+
+### For Code Examples
+The quick reference section above contains common patterns extracted from the official docs.
+
+## Resources
+
+### references/
+Organized documentation extracted from official sources. These files contain:
+- Detailed explanations
+- Code examples with language annotations
+- Links to original documentation
+- Table of contents for quick navigation
+
+### scripts/
+Add helper scripts here for common automation tasks.
+
+### assets/
+Add templates, boilerplate, or example projects here.
+
+## Notes
+
+- This skill was automatically generated from official documentation
+- Reference files preserve the structure and examples from source docs
+- Code examples include language detection for better syntax highlighting
+- Quick reference patterns are extracted from common usage examples in the docs
+
+## Updating
+
+To refresh this skill with updated documentation:
+1. Re-run the scraper with the same configuration
+2. The skill will be rebuilt with the latest information
